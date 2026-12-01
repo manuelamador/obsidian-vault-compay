@@ -355,6 +355,7 @@ Codex chats are labelled beside their titles, in history and in Connections. The
 - Branching copies the conversation from its beginning through the selected reply's turn, or copies the whole chat. The copy retains the model, effort and permissions.
 - Codex supports **Send this message to another chat…**, **Send from here on to another chat…** and **Remove from here on**. Removal has no Undo. It cannot copy or move only the exchanges after a selected message into another chat.
 - **Compact now** requests compaction and adds a divider when it occurs. **Fast mode** (⚡) requests the fast tier for supported models and uses more of your Codex limits.
+- **Claude in Chrome** (the globe after ⚡; off in each chat until clicked) gives a Claude chat the tools of Anthropic's Chrome extension, to read and use pages in your Chrome with your own logins, such as journal sites and paywalled articles. It needs Chrome open with the Claude extension, signed in to claude.ai with the same account; without it the browser tools say the extension is not connected. A change takes effect at the chat's next message, once nothing runs in its background: Claude Code reads it as it starts, so the chat goes on in a new process. A page could carry instructions for Claude, so keep a permission mode that asks before acting while it is on.
 - Chats appear in Codex's own app and phone lists under their panel titles. Context added by the panel is sent separately, so your messages remain readable as typed. Messages from before 0.35.0 retain the older combined format.
 - Codex chats run through Codex's shared app-server, which the panel starts when a chat needs it and stops when Obsidian quits if the panel started it. See **Phone access** for remote control and the ChatGPT app.
 - Claude Code's Plan mode, `/plan` and slash commands are unavailable in Codex chats.
@@ -422,6 +423,8 @@ Messages and context are sent through Claude Code or Codex. If Zotero integratio
 | Default model, Default effort | Starting model and effort for Claude chats; use the engine's default or its configured model |
 | Model for small jobs | Claude model for helper features; default Sonnet |
 | Default permissions | Starting permission mode for Claude chats; default Default |
+| Show Claude in Chrome | A globe button under the input of Claude chats turns Claude in Chrome on or off for that chat; shown by default, each chat off until clicked |
+| Claude in Chrome in new chats | New Claude chats start with it on (shown when the button is); off by default |
 | **Codex** | |
 | Codex executable | Path to `codex`; detected when empty |
 | Codex version | The version installed against the latest published; when one is out, the command to run yourself (Homebrew's or npm's upgrade), or, for the copy the ChatGPT app ships, just its version, as it updates with the app |

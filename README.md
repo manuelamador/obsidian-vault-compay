@@ -81,7 +81,9 @@ If detection fails, set **Claude Code executable** or **Codex executable** under
 - **When it was said.** Point at a message of yours to see when you sent it, or at a reply to see when it finished (the time alone today, with its date on other days); a line across the chat marks each new day (Today, Yesterday, or the weekday and date). Saved chats show them too, from Claude Code's records.
 - **A note as a PDF.** **Export this note to PDF, in attachments beside it** (a command) makes the PDF Obsidian's Export to PDF makes, with its page settings as last used and the vault's print styling, without its dialogs: it goes to `attachments/<note>.pdf` beside the note. Claude can ask for it too, by opening the link `obsidian://vault-claude?pdf=Folder%2FNote.md` from the shell.
 - **Lines of a note.** Claude can send you to a line of a note, or a range of lines, which Obsidian's own links cannot reach: a link through the plugin (`obsidian://vault-claude?note=Folder%2FNote.md&line=42`, or `&line=42-48`) opens the note at that line, in the tab showing it already if one does, and marks the lines for a moment. It works from a reply and from a note.
-- **See a run's figures.** Images and PDFs a reply's run makes in the vault (a plot from a Julia script) show as pictures under the reply. A click shows one large, with ← and → to the others and **Open** to open it in Obsidian (⌘-click opens it in a tab at once); ← and → also move along the pictures. While another chat is working too, only those in a folder the reply's commands name are shown, so that the other chat's are not taken for this one's.
+- **Start a chat from a link.** `obsidian://vault-claude?prompt=Rerun%20the%20figures&attach=Folder%2FNote.md` opens a new chat in the panel with the prompt typed in and the note attached (add `&engine=codex` for Codex). It is sent only when you press Enter, since a link can come from anywhere. Put one in a note as a button (`[Rerun the figures](obsidian://…)`), on a dashboard, or in a Shortcut.
+- **Watch background work.** An agent sent to the background (a Claude background agent or a Codex sub-agent) and a shell command sent to the background each get a card under the step that started it: its name, a mark (a pulse while it runs, ✓ when done, ✗ when it failed or was stopped) and a line such as `running 12 min · 38 tool calls · 12 files, 3 figures`, kept current. Open the card for its model, its latest progress, its summary, and what it made: the figures its report names and the files its editing tools wrote, by their exact paths, plus the files in the dated run folders its commands name (`computations/topic-2026-11-30/`); a click opens one (code and data in their app, notes, PDFs and images in Obsidian). A card is open while it runs and folded once it ends. Its end notice (**Agent "…" finished**) carries the same report on one folded line, with **its card ↑** to go back up to the card. The cards are kept with the chat.
+- **See a reply's figures.** Images and PDFs in the vault that a reply links to or names (a wikilink, a Markdown link, or a path in code or bold) show as pictures under it; nothing is taken from files written meanwhile. A click shows one large, with ← and → to the others and **Open** to open it in Obsidian (⌘-click opens it in an Obsidian tab at once); ← and → also move along the pictures.
 - **Work with a reply.** Quote a passage, ask a side question, copy it, insert it into a note, save it as a memo, or branch into another chat.
 
 <details>
@@ -92,7 +94,7 @@ If detection fails, set **Claude Code executable** or **Codex executable** under
   <img src="docs/files-changed.png" width="480" alt="A changed-file card expanded to show added lines and a link to the full diff.">
 
 - File names written in bold or code with an extension, such as `Notes.md`, open the file. Wikilinks open their notes. Hold ⌘ while hovering to preview a link.
-- Select text to reveal **Quote**, **Side chat** and **Memo**. Selected equations are quoted as LaTeX.
+- Select text to reveal **Quote**, **Side chat** and **Memo**. With **Quote chat selections automatically** (on by default) the selection is quoted in the input as soon as you let go, and the quote follows the selection until you type; it goes when the selection is cleared. Selected equations are quoted as LaTeX.
 
   <img src="docs/quote-button.png" width="480" alt="Selected text and an equation with Quote, Side chat and Memo controls.">
 
@@ -112,6 +114,7 @@ If detection fails, set **Claude Code executable** or **Codex executable** under
 
   <img src="docs/message-list.png" width="560" alt="The prompt navigation bar with its list of messages open.">
 
+- A chat switched back to opens where you left it (or at its first message since), with the steps, agent cards and notices you opened or folded left as they were, until Obsidian restarts.
 - Long chats initially show their latest exchanges, up to ten exchanges and roughly 250 messages. Scroll up to load earlier ones. For the two most recently read long Claude chats, the plugin can read only newly appended content when their files have not been rewritten.
 - Messages sent while Claude is working are queued. Click **send now** on a queued message to deliver it at the next pause, or the **✕** in its corner to take it back: Claude does not read it, and its text returns to the input. Stopping a reply with messages still queued asks whether to keep them queued or withdraw them. In Codex chats a message sent mid-turn joins the running turn at once and cannot be withdrawn; its label says so.
 - The pencil beside Send opens a draft note for your message. Send it from the line above the input, or discard it with ×.
@@ -148,7 +151,7 @@ mjx-container.MathJax { font-size: calc(113.1% * 1.05) !important; }
 - Type `@` to find a note, file, folder, chat or Zotero item. The picker has **Files**, **Chats** and **Zotero** tabs; press Tab to switch. Search chats by title and Zotero items by title, author or year. Files excluded in **Settings → Files and links → Excluded files** do not appear.
 - A mentioned note goes by its path, and Claude reads it if it needs to; when it is open in front with lines selected, those lines go too, and its chip says which. Click its chip, or choose **Contents** in the attach panel, to send its whole text, with an approximate token count; click again for its path. In the attach panel, the pin on a mentioned note keeps it with the chat as its attached note, sent with every message; unpinning the attached note makes it a mention for this message only. Other files and folders are sent by path. Hover over a chip to see what will be included, or click an image chip to view it at full size.
 - **Zotero integration** is off by default. It adds @ mentions of Zotero items, **Zotero** and **PDF** buttons and first-page thumbnails on reference cards, and cards for cited works found in Zotero. When enabled and Zotero is running, the picker lists My Library and group-library items. A selected item includes its citation, DOI, Zotero link and local PDF path in either engine's chat. The plugin reads this information through Zotero's local API; Zotero must be running. The setting is unavailable when Zotero is not found on the computer, and shows whether Zotero is connected. When Zotero cannot be reached, the panel says so once per Obsidian session.
-- Claude and Codex link each citation in a reply to the work's DOI or web page and list the works in a `reference` code block at the end (title, authors, year, venue, DOI, URL). The block shows as one line per work, each opening into a card with the DOI or web link and **Copy** (citation or BibTeX); hovering a citation shows its card in a popover after a moment, or at once with ⌘ (Ctrl), taken from the block or, with **Zotero integration** on, from Zotero. A card adds **Note** when a vault note names the work's Zotero item in its `zotero` property, has the work's `doi` property or is named after its title, and, with **Zotero integration** on, **Zotero** and **PDF** when the work is in Zotero. When Zotero is running and does not hold the work, the card shows **+** (Add to Zotero): it saves the card's details (title, authors, year, venue as a journal article, DOI, URL) as a new item through Zotero's local connector, the endpoint the browser extension uses, into the library and collection selected in Zotero, then replaces **+** with the **Zotero** link. The details are the ones the model wrote; Zotero's **Retrieve Metadata** can correct them from the DOI, and **Find Available PDF** can fetch the PDF. When the work's PDF is on this computer (linked from its vault note, or held by Zotero), the card shows its first page, drawn with Obsidian's PDF engine as the card comes into view; a click opens the PDF. The card is drawn from the block itself; the plugin fetches nothing from the web.
+- Claude and Codex link each citation in a reply to the work's DOI or web page and list the works in a `reference` code block at the end (title, authors, year, venue, DOI, URL). The block shows as one line per work, each opening into a card with the DOI or web link and **Copy** (citation or BibTeX); hovering a citation shows its card in a popover after a moment, or at once with ⌘ (Ctrl), taken from the block or, with **Zotero integration** on, from Zotero. A card adds **Note** when a vault note names the work's Zotero item in its `zotero` property, has the work's `doi` property or is named after its title, and, with **Zotero integration** on, **Zotero** and **PDF** when the work is in Zotero. When Zotero is running and does not hold the work, the card shows **+** (Add to Zotero): it saves the card's details (title, authors, year, venue as a journal article, DOI, URL) as a new item through Zotero's local connector, the endpoint the browser extension uses, into the library and collection selected in Zotero, then replaces **+** with the **Zotero** link. The details are the ones the model wrote; Zotero's **Retrieve Metadata** can correct them from the DOI, and **Find Available PDF** can fetch the PDF. When the work's PDF is on this computer (linked from its vault note, or held by Zotero), the card shows its first page, drawn with Obsidian's PDF engine as the card comes into view; a click opens the PDF. The card is drawn from the block itself; the plugin fetches nothing from the web. With **Reference cards in notes** (on by default), a `reference` block in a note shows as the same cards in Obsidian, with the same buttons whether or not the chat panel is open; **Ask** opens the panel when it is closed.
 - **Notes on papers** (with **Zotero integration** on): a card for a work in Zotero that has no note shows **New note** (a page with a plus). It makes a note on the work in the **Notes on papers** folder (`References` by default), named "Title — Authors (year)", with the work's Zotero link, DOI, authors, year and venue in its frontmatter and a line citing it, and lists it in the index beside the folder (`References.md`, made with the first note). The card's **Note** button then opens it; it finds the note by its `zotero` property wherever the note is moved or however it is renamed.
 - A PDF from Zotero's storage open in Obsidian (from a card's PDF button, say) has a library button in its tab's header. Its menu offers **Work on this paper**: the paper's note, made if there is none, opened beside the PDF, and in the panel the paper's latest chat, or a new one, with the note attached so that it goes with each message whichever of the two is in front. A new chat about the paper is named after its note, and runs on what **New chats run on** says. It also offers the note alone, the chats about the paper, and **New chat about this paper**. The plugin finds the paper from the folder Zotero stores the PDF in, asking Zotero which work that attachment belongs to.
 - **Passages of a PDF:** select text in a PDF open in Obsidian's viewer and a bar appears beside it: **Quote in chat** puts the passage, with a link to it, in your next message; for a PDF from Zotero, **Add to note** adds it to the paper's note under **Highlights**, as a quote with a link that opens the PDF at the passage, highlighted. Links to a Zotero PDF go through the plugin (`obsidian://vault-claude?storage=KEY%2Fpaper.pdf&page=8`): they name only the file within Zotero's storage folder (a setting; `~/Zotero/storage` by default), so they open on any computer with the library, and Obsidian keeps no file of them that it would offer to delete with a note. A paper note links its main PDF that way, and in Zotero's reader (`zotero://open-pdf/…`), which needs no plugin.
@@ -251,9 +254,10 @@ The controls below the input select the model, effort, permission mode and fast 
 
   <img src="docs/history.png" width="480" alt="Chat history with search, the scratch chat and background-task status.">
 
-- **Return to recent work.** An empty chat lists recent conversations, with pinned chats first. **Pick up where you left off** suggests recent and older conversations that may be worth continuing.
+- **Return to recent work.** An empty chat lists recent conversations, with pinned chats first; ⌘1 to ⌘9 open the rows it shows, in order, and ⌘0 the scratch chat. **Pick up where you left off** suggests recent and older conversations that may be worth continuing.
+- **Start afresh from a long chat.** When a chat nears compaction, was compacted during a reply, or has a long saved history, a line above the input offers **Continue in a new chat with a summary** (also in the chat menu and the command palette), or **Not now**, which asks again once the history has grown by half. The new chat keeps the engine, model, attached note and project, includes a summary of the old one with its first message, and starts with a link to it; the old chat stays in history and ends with **Continued in …**. A message typed in the old chat afterwards asks first: **Send in "…"** moves it to the new chat, **Send here** keeps it.
 - **Delegate a task.** Right-click **Send**, or run **Run this message in a new chat, report back**. Your message runs in a linked background chat using the current engine, model and attached note. A report appears here when it finishes; you decide whether to add it to your message, open the chat or dismiss it.
-- **Keep several chats running.** Switching chats preserves their drafts and attached notes. A tab on the panel's right edge marks a background reply that finished or failed; an amber one, at the top, marks a background chat waiting for your answer or approval, and goes once nothing waits there. Open separate chat tabs or branch from an earlier reply.
+- **Keep several chats running.** Switching chats preserves their drafts and attached notes. A tab on the panel's right edge marks a background reply that finished or failed; an amber one, at the top, marks a background chat waiting for your answer or approval, and goes once nothing waits there. ⌘[ and ⌘] go back and forward through the chats the panel showed. There is one panel: a second one, split off by Obsidian's menus, is closed and its chats handed to the first.
 - **Use a scratch chat.** Keep a standing conversation for quick questions. It starts over after 24 hours unused by default; useful exchanges can be copied into ordinary chats.
 - **Save a conversation.** The chat menu (**⋯** beside the title) saves the chat or a summary as a note, closes the chat, or deletes it.
 
@@ -275,7 +279,7 @@ The plugin reads chats and memos locally. It sends short excerpts to the selecte
 
 - **A chat is on while you use it, and for 30 minutes after.** A chat you open starts its Claude Code (or Codex) as you start typing, so it is ready by the time you send; one you only look at, or pass through with ⌘[, does not start. With phone access on, a chat you stay on for two seconds starts and goes on the phone. The history marks the chats running with a green dot. A chat you leave keeps running in the background, and stops once unused for **Chats keep running for** (30 minutes by default): its memory is freed, it comes off the phone, and it reopens from history when you go back to it. A chat still working, with background tasks running or waiting for your answer is never stopped. Nothing starts when Obsidian starts.
 - **Close this chat**, in the chat menu (**⋯** beside the title), closes it as a browser closes a tab: it comes off the phone and the ← → arrows, its process ends, and the chat before it (or a new chat) comes up. It stays in history. A chat still working or waiting on you asks first: leave it in the background, where it finishes and then closes, or stop it. **Close this chat** in the command palette does the same.
-- The clock opens history. A blue phone icon marks a chat available on the phone. **✕** closes a background chat's process while keeping its conversation, or takes a foreground chat off the phone. The plugin asks first if closing would interrupt work or a pending approval. ⌘↵ or ⌘-click opens a history item in a new tab.
+- The clock opens history. A blue phone icon marks a chat available on the phone. **✕** closes a background chat's process while keeping its conversation, or takes a foreground chat off the phone. The plugin asks first if closing would interrupt work or a pending approval. In the list of chats, ⌘0 opens the scratch chat and ⌘1 to ⌘9 the chats after it, as listed.
 
   <img src="docs/history-button.png" width="265" alt="The clock button for opening chat history.">
 
@@ -284,10 +288,6 @@ The plugin reads chats and memos locally. It sends short excerpts to the selecte
 - A grey ○ means open or idle in the background. An accent ● marks activity, pending input, background tasks or an unseen reply. No mark means the chat is closed.
 - History is reconstructed from Claude session files and recorded Codex threads. **Rebuild chat list from sessions** restores missing records, refreshes titles that still match an initial prompt, and rebuilds the chats' links to notes (as **Rebuild connections from chat files…** in the Connections ⋯ menu does). It also runs automatically after an update, rebuilding the links only the first time. Chat records, settings and their backups are described under **Your data**.
 - **History includes all vault sessions** also lists Claude sessions started in a terminal or desktop app. They appear in italics. Continuing one creates a copy so two programs do not write the same session. History groups the copies and offers the most recent one. Codex history lists chats started by the panel.
-- The New chat button starts a chat; ⌘-click creates a new tab. Hover over a panel tab's icon to see its chat title.
-
-  <img src="docs/tab-icons.png" width="350" alt="Two chat panel tabs with a chat-title tooltip.">
-
 - Background replies leave ✓ or ! tabs on the panel's right edge, newest first. Hover to see the title and reply preview, click to open, or use × to dismiss. Extra tabs are grouped under **+N**. Unopened tabs survive an Obsidian restart. If the panel is hidden, a notice also reports completion.
 
   <img src="docs/done-tabs-closed.png" width="54" alt="Completed-chat tabs on the panel’s right edge."> <img src="docs/done-tab.png" width="300" alt="An expanded completed-chat tab showing its title, outcome and reply preview.">
@@ -300,12 +300,12 @@ The plugin reads chats and memos locally. It sends short excerpts to the selecte
 
   <img src="docs/note-line.png" width="480" alt="A line listing chats associated with the open note, above the attached-note chip.">
 
-- The library button beside the paperclip, with the count of the chat's notes, files and memos, opens the **In this chat** window, also in the chat menu (**⋯**) as **Notes, files, memos and references…**. Its tabs are **Notes** (notes the chat changed or mentioned, each with its folder and which), **Files** (the PDFs and images in the vault the chat changed, read, linked or showed, each with its picture, including those in `attachments/` folders that Notes leaves out), **Memos** and **References**, each with its count; it opens on the first that has any. Tab and Shift+Tab switch tabs, the search field filters the tab shown by words, ↑ and ↓ pick a row and ↵ opens it. In Notes, Files and Memos, ⌘↵ or ⌘-click opens in a new tab and ⌥↵ or ⌥-click attaches the note as an `@` mention.
+- The library button beside the paperclip, with the count of the chat's notes, files and memos, opens the **In this chat** window, also in the chat menu (**⋯**) as **Notes, files, memos and references…**. Its tabs are **Notes** (notes the chat changed or mentioned, each with its folder and which), **Files** (the PDFs and images in the vault the chat changed, read, linked or showed, each with its picture, including those in `attachments/` folders that Notes leaves out), **Memos** and **References**, each with its count; it opens on the first that has any. Tab and Shift+Tab switch tabs, the search field filters the tab shown by words, ↑ and ↓ pick a row and ↵ opens it. In Notes, Files and Memos, ⌘↵ or ⌘-click opens in a new Obsidian tab and ⌥↵ or ⌥-click attaches the note as an `@` mention.
 
   <img src="docs/notes-menu.png" width="510" alt="The notes menu listing memos, changed notes and mentioned notes.">
 
 - Scratch appears first in history. Change its timeout in settings or clear it with **Clear the scratch chat** in the chat menu. **Continue as a chat** copies the conversation through a selected reply. **Continue in a chat about "…"** lets you choose a starting prompt for work on a note, copies that work to an ordinary chat, and prepares a message about the note. The scratch chat retains a link to the copy. **Keep scratch chat** copies the whole conversation.
-- **Move chat to the main area, or back to the sidebar** switches between the sidebar and a full-width tab. **Open chat in a new window** gives it a separate window. Running chats keep working. Notes opened from the panel go to the main window. Closing the only chat tab outside the sidebar transfers its work to a new sidebar panel.
+- **Move chat to the main area, or back to the sidebar** switches between the sidebar and a full-width tab. **Open chat in a new window** gives it a separate window. Running chats keep working. Notes opened from the panel go to the main window. Closing the panel while it is outside the sidebar, with chats running, puts it back in the sidebar to keep them running.
 - The arrow beside your message offers **Copy from here on to a new chat**, **Move from here on to a new chat**, **Send this message to another chat…**, **Send from here on to another chat…** and **Remove from here on**. **Send from here on to another chat…** puts this message and everything after it into another chat's input as a quote, each part marked **You:** or **Claude:**, with images you pasted attached and the notes the replies changed named at the end; the steps between are left out, and a long part can be summarised first. Claude moves and removals offer Undo for ten seconds. Undoing a move also deletes its new chat unless you have continued it. A chat on your phone is taken off it for a move or removal and put back afterwards with a new link (after a move, the new chat goes on the phone). These actions change conversations, not files the assistant edited. Codex has different removal limits, described below.
 
   <img src="docs/copy-from-here.png" width="178" alt="The arrow beside a user message for copy, move and removal actions.">
@@ -378,7 +378,7 @@ Codex permits only one app-server to write a chat at a time. While the shared ap
 - Email cards display text without executing HTML. Saved and quoted email content escapes active image and HTML syntax. Gmail links are restricted to `https://mail.google.com/`. These protections do not prevent an email's words from influencing an assistant; email content is explicitly described to it as data.
 - Sending and editing mail use the engine's permission flow. Display cards do not authorize those actions. Connector confirmations forwarded to the panel appear as approval cards.
 - Bypass mode must be enabled in settings and is not used for Claude phone sessions. Review the Codex permission differences above before choosing Full access.
-- Closing a panel transfers its running chats to another panel when possible. Closing the only main-area or pop-out panel can create a sidebar panel to keep its work running. When the last panel closes, chats still running (a reply under way, a question, plan or approval waiting, background tasks, or on the phone) keep running without a panel, and a notice that stays says how many: **Reopen the panel** opens one in the sidebar with them in its background, **Stop them** stops them as closing used to (waiting questions, plans and approvals declined). Opening a panel any other way also takes them back; the notice goes once none is running. Idle chats close as before. Quitting Obsidian ends every chat process the panel started (Claude and Codex, including background and side chats), the phone server, and the Codex server it started.
+- Closing the panel while it is in the main area or a window, with chats running, opens it in the sidebar to keep them running. When the panel closes otherwise, chats still running (a reply under way, a question, plan or approval waiting, background tasks, or on the phone) keep running without a panel, and a notice that stays says how many: **Reopen the panel** opens one in the sidebar with them in its background, **Stop them** stops them as closing used to (waiting questions, plans and approvals declined). Opening the panel any other way also takes them back; the notice goes once none is running. Idle chats close as before. Quitting Obsidian ends every chat process the panel started (Claude and Codex, including background and side chats), the phone server, and the Codex server it started.
 - Conversations are saved as they run and can be reopened from history.
 
 ## Keyboard shortcuts
@@ -391,10 +391,10 @@ Codex permits only one app-server to write a chat at a time. While the shared ap
 | ⌥↑ / ⌥↓ | Previous / next prompt |
 | ⌘[ / ⌘] (Windows: Alt+← / Alt+→) | Back / forward through the chats visited since Obsidian started; the chat arrived at is named large over the messages, with a dot for each chat back and forward, while ⌘ (Alt) is held; from the arrows, for half a second |
 | ⌘F | Find; ↩ and ⇧↩ move between matches, Esc closes |
-| ⌘-click New chat | Open a new chat tab |
-| ⌘-click / ⌥-click a note in the In this chat window (or ⌘↵ / ⌥↵) | Open in a new tab / attach as an `@` mention |
+| ⌘1 … ⌘9 / ⌘0 on an empty chat or in history | Open the chat shown with that key / the scratch chat |
+| ⌘-click / ⌥-click a note in the In this chat window (or ⌘↵ / ⌥↵) | Open in a new Obsidian tab / attach as an `@` mention |
 | ⌘-hover a link or file name | Preview the note |
-| ⌘-click a diff line | Open the note at that line in a new tab |
+| ⌘-click a diff line | Open the note at that line in a new Obsidian tab |
 | ⌥-click Memo or a reply's sticky-note button | Save a bookmark without opening the form |
 
 On Windows, use Ctrl for ⌘ and Alt for ⌥ unless a different shortcut is listed.
@@ -419,35 +419,40 @@ Messages and context are sent through Claude Code or Codex. If Zotero integratio
 | **Claude Code** | |
 | Claude Code executable | Path to `claude`; detected when empty |
 | Claude Code version | The version installed against the latest published, looked up when the plugin starts and daily (a notice once for each newer version); when one is out, the command to run yourself (`claude update`, or Homebrew's upgrade), with **Copy command** |
-| Default model, effort | Starting model and effort for Claude chats; use the engine's default or its configured model |
+| Default model, Default effort | Starting model and effort for Claude chats; use the engine's default or its configured model |
 | Model for small jobs | Claude model for helper features; default Sonnet |
+| Default permissions | Starting permission mode for Claude chats; default Default |
 | **Codex** | |
 | Codex executable | Path to `codex`; detected when empty |
 | Codex version | The version installed against the latest published; when one is out, the command to run yourself (Homebrew's or npm's upgrade), or, for the copy the ChatGPT app ships, just its version, as it updates with the app |
 | Codex shared server | The version of Codex's shared app-server, which the panel's Codex chats go through; when it is pinned to an old Codex (it then never updates), the command to update it yourself, with **Copy command**, and a notice once |
-| Default Codex model, effort | Starting values; empty uses Codex's defaults |
+| Default Codex model, Default Codex effort | Starting values; empty uses Codex's defaults |
 | Default Codex permissions | Starting permission level; default Default |
 | Codex model for small jobs | Helper model; defaults to the chat model |
 | **Chats** | |
 | Attach the open note to new chats | Attach automatically; off by default |
 | Files left out of a chat's notes | Exclusion patterns; default `*attachments/*` |
+| Quote chat selections automatically | Quote text selected in the chat in the input as soon as you let go; on by default |
 | Side chat knows | Whole conversation or only the question; default whole conversation |
 | Remember sent messages for ↑ | Keep input history; enabled by default, with Clear to erase it |
-| History includes all vault sessions | Include Claude sessions started outside the panel |
+| History includes all vault sessions | Include Claude sessions started outside the panel; off by default |
+| Claude Code keeps chats for | Shows Claude Code's `cleanupPeriodDays` (30 days when unset), after which Claude Code deletes chats when it starts; **Change…** can set it to keep them |
+| Folders left out of Connections | Folders whose notes the maps leave out, by name at any depth or by path; default `Archive` |
 | Rebuild connections | Recover chat-to-note links from saved conversations |
-| Notify when Claude finishes, Notify after | Enable notifications and set the duration threshold; defaults on and 30 seconds |
+| Notify when Claude finishes, Notify after (seconds) | Enable notifications and set the duration threshold; defaults on and 30 seconds |
 | **Scratch chat** | |
 | Scratch chat | Enable the standing scratch conversation; on by default |
 | Chats keep running for | How long a chat you have left keeps its process (and stays on the phone) after its last use: 5 minutes to 2 hours; default 30 minutes |
 | Scratch chat starts over after | Idle timeout from one hour to one week; default 24 hours |
 | Scratch chat model | Engine and model; defaults to the small-job choice |
-| **Permissions** | |
-| Default permissions | Starting permission mode for Claude chats (Claude Code section) |
+| **Permissions for both engines** | |
 | Offer bypass permissions | Show Claude Bypass and Codex Full access options |
 | Deny rules | Claude tool restrictions; in Codex, restrictions on commands sent to the panel for approval |
 | **Zotero** | |
 | Zotero integration | Zotero items in the attach panel (the paperclip, or @), Zotero and PDF buttons and thumbnails on reference cards, and cards for cited works in Zotero; needs Zotero installed and running; off by default |
+| Reference cards in notes | Show `reference` blocks in notes as cards, with or without the chat panel open; on by default; takes effect without a reload |
 | Notes on papers | The folder notes on papers in Zotero go in, with their index beside it; `References` by default |
+| Zotero storage folder | Zotero's `storage` folder, which links to passages of Zotero PDFs are relative to; empty means `~/Zotero/storage` |
 | **Gmail** | |
 | Gmail features | Enable message/draft cards, email todos, note-to-draft requests and thread lists; on by default |
 | Todo note | Destination note and section; defaults `Todo.md` and Open |
@@ -455,10 +460,9 @@ Messages and context are sent through Claude Code or Codex. If Zotero integratio
 | Folder for saved chats | Destination for saved chats and summaries; default `Agent chats` |
 | Folder for memos | Destination for memos and their table; default `Agent chats/Memos` |
 | **Appearance and input** | |
-| Tool calls | Show a summary, individual lines, or hide them |
-| Panel side margins | Horizontal margins from 8 to 96 px |
-| Open one Vault Compay panel at start | When Obsidian starts, close the Vault Compay tabs left from the last session but one (the sidebar panel, else the first); on by default |
-| Send with ⌘+Enter (Ctrl+Enter on Windows) | Use the modifier shortcut instead of Enter |
+| Tool calls | Show a summary, individual lines, or hide them; default summary |
+| Panel side margins | Horizontal margins from 8 to 96 px; default 20 |
+| Send with ⌘+Enter (Ctrl+Enter on Windows) | Use the modifier shortcut instead of Enter; on by default |
 | **Phone access** | |
 | Claude Code on the phone | Enable Remote Control for Claude chats and new vault sessions; off by default |
 | Name in the Claude app | Vault name shown in the Claude app |
@@ -471,10 +475,10 @@ Messages and context are sent through Claude Code or Codex. If Zotero integratio
 
 Use Obsidian's command palette and search for **Vault Compay**. Commands include:
 
-- **Chats:** Open chat; New chat; New chat in a new tab; New Codex chat; Chat history; Rename chat; Branch this chat into a new tab; Save chat as note; Save chat summary as note; Run this message in a new chat, report back.
+- **Chats:** Open chat; New chat; New Codex chat; Close this chat; Chat history; Rename chat; Branch this chat; Continue in a new chat with a summary; Save chat as note; Save chat summary as note; Run this message in a new chat, report back.
 - **Navigation:** Find in chat; Show references in this chat; Go to previous / next message you sent; List messages you sent; Focus chat input; Switch between the note and the chat (⌥Esc on macOS; elsewhere set one under Settings → Hotkeys: to the chat's input, and back to the note where its cursor was); Move chat to the main area, or back to the sidebar; Open chat in a new window.
-- **Notes and messages:** Ask Claude about selection; Edit selection with Claude; Send this note to Claude as a prompt; Suggest frontmatter updates for this note; Draft an email from this note…; Quote the selected chat text in your next message; Write this message in a note; Send the draft note.
-- **Memos and projects:** Continue from this memo; Open connections; Open project…; Create project…; Write every project's context anew; Rebuild connections from chat files.
+- **Notes and messages:** Export this note to PDF, in attachments beside it; Ask Claude about selection; Edit selection with Claude; Send this note to Claude as a prompt; Suggest frontmatter updates for this note; Draft an email from this note…; Quote the selected chat text in your next message; Write this message in a note; Send the draft note.
+- **Memos and projects:** Continue from this memo; Open connections; Show this week's activity; Open project…; Create project…; Write every project's context anew.
 - **Scratch and suggestions:** Open scratch chat; Clear scratch chat; Pick up where you left off; Pick up where you left off: show ignored chats again.
 - **Runtime and recovery:** Open side chat; Stop Claude; Show background tasks; Toggle fast mode; Toggle Claude Code on the phone; Toggle Codex on the phone; Rebuild chat list from sessions.
 

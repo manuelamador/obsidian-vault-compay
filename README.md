@@ -46,6 +46,7 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 - Select a passage in a PDF to quote it in the chat.
 - Save passages of a chat as **memos**, collected in a Bases table, and continue from a memo in a new chat.
 - **Follow chats** keeps the note beside the panel in step with the chat on screen.
+- Chats keep their association with the notes they read, changed or mentioned, and the open note lists the chats that worked on it. **Connections** shows a chat's notes and its related chats.
 - With Zotero integration on, mention Zotero items with `@`, open cited works in Zotero, and make notes on papers.
 - Gmail results show as message cards you can open, quote, save as a note or turn into a todo.
 - Export a note to PDF beside it, and use `obsidian://vault-claude` links to start a chat with a prompt or open a note at a line.
@@ -57,7 +58,6 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 - Search history by title, prompt, reply or note. Pin, rename or delete chats.
 - A scratch chat for quick questions, and **Pick up where you left off** for suggested chats to return to.
 - Hand a message to a background chat that reports back, or continue a long chat in a fresh one with a summary.
-- Chats keep their association with the notes they read, changed or mentioned, and the open note lists the chats that worked on it. **Connections** shows a chat's notes and its related chats.
 - Group chats into projects.
 
 **Controls**

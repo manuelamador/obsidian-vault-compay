@@ -14,7 +14,7 @@ Built by **Claude Opus 5** and **Claude Opus 5.5** in Claude Code.
 
 ## Requirements
 
-- **Obsidian desktop** on macOS or Windows.
+- **Obsidian desktop** on macOS or Windows, with the Bases core plugin on if you want the Memos table.
 - **Claude Code, Codex, or both**, installed and signed in:
   - Claude Code: the [native installer](https://docs.claude.com/en/docs/claude-code/setup) (`curl -fsSL https://claude.ai/install.sh | bash` on macOS, `irm https://claude.ai/install.ps1 | iex` in Windows PowerShell), then run `claude` once to sign in. Windows also needs [Git for Windows](https://git-scm.com/downloads/win) and the native `claude.exe`, not an npm-installed `claude.cmd`.
   - Codex: `npm install -g @openai/codex` or `brew install codex`, or the copy that comes with the ChatGPT desktop app. Run `codex` once to sign in.
@@ -48,6 +48,7 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 - **Follow chats** keeps the note beside the panel in step with the chat on screen.
 - With Zotero integration on, mention Zotero items with `@`, open cited works in Zotero, and make notes on papers.
 - Gmail results show as message cards you can open, quote, save as a note or turn into a todo.
+- Export a note to PDF beside it, and use `obsidian://vault-claude` links to start a chat with a prompt or open a note at a line.
 
 **Managing chats**
 
@@ -60,7 +61,8 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 
 **Controls**
 
-- Choose the engine, model, effort, permission mode and fast mode under the input.
+- Choose Claude Code or Codex when you start a chat, and the model, effort, permission mode and fast mode under the input.
+- Give a Claude chat the use of your Chrome, with your own logins, through Claude in Chrome.
 - Rings under the input show the context used and your account limits.
 - Make the panel's chats available on your phone through the Claude app or Codex remote control.
 - Notifications tell you when a long reply finishes or needs you while Obsidian is in the background.

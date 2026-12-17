@@ -57,7 +57,8 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 - Search history by title, prompt, reply or note. Pin, rename or delete chats.
 - A scratch chat for quick questions, and **Pick up where you left off** for suggested chats to return to.
 - Hand a message to a background chat that reports back, or continue a long chat in a fresh one with a summary.
-- Group chats into projects. **Connections** maps a chat's notes and related chats.
+- Chats keep their association with the notes they read, changed or mentioned, and the open note lists the chats that worked on it. **Connections** shows a chat's notes and its related chats.
+- Group chats into projects.
 
 **Controls**
 

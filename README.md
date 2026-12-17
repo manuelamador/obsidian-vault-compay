@@ -47,6 +47,7 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 - Save passages of a chat as **memos**, collected in a Bases table, and continue from a memo in a new chat.
 - **Follow chats** keeps the note beside the panel in step with the chat on screen.
 - Chats keep their association with the notes they read, changed or mentioned, and the open note lists the chats that worked on it. **Connections** shows a chat's notes, its related chats, and the code, images and PDFs it used.
+- **Activity** lists the notes and files the chats of today, this week or this month used or changed.
 - Works a reply cites are linked and listed at its end as reference cards, with the DOI or web page and a citation or BibTeX to copy; hovering a citation shows its card. The same lists show as cards in notes, and the **References** tab gathers every work a chat and its notes cite.
 - With Zotero integration on, mention Zotero items with `@`, open cited works and their PDFs in Zotero, add a work to Zotero, and make notes on papers.
 - Gmail results show as message cards you can open, quote, save as a note or turn into a todo.
@@ -59,6 +60,7 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 - Search history by title, prompt, reply or note. Pin, rename or delete chats.
 - A scratch chat for quick questions, and **Pick up where you left off** for suggested chats to return to.
 - Hand a message to a background chat that reports back, or continue a long chat in a fresh one with a summary.
+- Link two chats, and send a short digest of one with your next message in the other.
 - Group chats into projects.
 
 **Controls**

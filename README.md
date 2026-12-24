@@ -56,7 +56,7 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 **Managing chats**
 
 - Keep several chats running. A tab on the panel's edge marks one that finished or is waiting for you.
-- Move a chat into its own window, and back to the sidebar.
+- Move a chat into its own window, and back to the sidebar, or show it over the full window.
 - Search history by title, prompt, reply or note. Pin, rename or delete chats.
 - A scratch chat for quick questions, and **Pick up where you left off** for suggested chats to return to.
 - Hand a message to a background chat that reports back, or continue a long chat in a fresh one with a summary.

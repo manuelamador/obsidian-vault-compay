@@ -45,7 +45,7 @@ Open the chat from the robot icon in the ribbon or with **Vault Compay: Open cha
 - Select text in a note and ask about it, or have it edited and review a word diff before accepting.
 - Select a passage in a PDF to quote it in the chat.
 - Save passages of a chat as **memos**, collected in a Bases table, and continue from a memo in a new chat.
-- **Follow chats** keeps the note beside the panel in step with the chat on screen.
+- **Follow chats** keeps the note or PDF beside the panel in step with the chat on screen.
 - Chats keep their association with the notes they read, changed or mentioned, and the open note lists the chats that worked on it. **Connections** shows a chat's notes, its related chats, and the code, images and PDFs it used.
 - **Activity** lists the notes and files the chats of today, this week or this month used or changed.
 - Works a reply cites are linked and listed at its end as reference cards, with the DOI or web page and a citation or BibTeX to copy; hovering a citation shows its card. The same lists show as cards in notes, and the **References** tab gathers every work a chat and its notes cite.
